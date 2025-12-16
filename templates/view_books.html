@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 View Book Inventory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Global Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1E3A8A; /* Deep Blue */
+            --secondary-teal: #0D9488; /* Accent Teal */
+            --text-light: #ffffff;
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+            --shadow-subtle: 0 4px 15px rgba(0, 0, 0, 0.2);
+            --shadow-deep: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            /* New Professional Gradient (Deep Blue/Teal) */
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #065F46 100%);
+            min-height: 100vh;
+            color: var(--text-light);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 2. Header Style */
+        h1 {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* 3. Book List Grid */
+        .book-list {
+            display: grid;
+            /* Optimized for 300px minimum card width */
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1300px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+        
+        /* Empty State */
+        .book-list > p {
+             grid-column: 1 / -1; /* Span across all columns */
+             text-align: center;
+             font-size: 1.2em;
+             opacity: 0.8;
+             padding: 40px;
+             border: 2px dashed rgba(255, 255, 255, 0.3);
+             border-radius: 8px;
+        }
+
+
+        /* 4. Individual Book Card */
+        .book-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow-subtle);
+            transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+            border-left: 5px solid var(--secondary-teal); /* Design flourish */
+        }
+        
+        .book-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-deep);
+        }
+        
+        .book-item h2 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 1.7em;
+            font-family: 'Playfair Display', serif;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        
+        .book-item p {
+            color: var(--text-dark);
+            margin: 10px 0;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            font-size: 0.95em;
+        }
+
+        .book-item strong {
+            font-weight: 700;
+            margin-right: 5px;
+        }
+        
+        /* Icons for data fields */
+        .book-item p::before {
+            content: "•";
+            color: var(--secondary-teal);
+            font-size: 1.5em;
+            line-height: 1;
+            margin-right: 8px;
+        }
+        
+        /* 5. Action Buttons */
+        .actions a {
+            display: inline-block;
+            margin-right: 15px;
+            margin-top: 15px;
+            padding: 10px 20px;
+            color: Black;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            font-size: 0.85em;
+        }
+
+        /* Specific Button Colors */
+        .book-item a[href*="update"] {
+            background: var(--secondary-teal); /* Teal for Update */
+        }
+        .book-item a[href*="delete"] {
+            background: #B91C1C; /* Red for Delete */
+        }
+        
+        .book-item a:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* 6. Back Button */
+        .back-home {
+            display: inline-block;
+            text-align: center;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 12px 30px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50px; /* Pill shape */
+            border: 1px solid rgba(255,255,255,0.4);
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+        
+        .back-home:hover {
+            background: var(--text-light);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-subtle);
+        }
+    </style>
+</head>
+<body>
+    <h1>📖 Available Books</h1>
+    <div class="book-list">
+        {% for book in books %}
+        <div class="book-item">
+            <h2>{{ book.id }}. {{ book.title }}</h2>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            <p><strong>Published Date:</strong> {{ book.published_date }}</p>
+            <p><strong>Stock:</strong> {{ book.stock }} units</p>
+            <div class="actions">
+                <a href="{% url 'update' book.id %}">Update</a>
+                <a href="{% url 'delete' book.id %}">Delete</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No books available. Start by adding a new book!</p>
+        {% endfor %}
+    </div>
+    <a href="{% url 'home' %}" class="back-home">Back to Home</a>
+</body>
+</html>

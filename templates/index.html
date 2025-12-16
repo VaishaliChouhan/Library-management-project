@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 BookStore </title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Global Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #b62850; /* Deep Rose */
+            --secondary-color: #764ba2; /* Amethyst */
+            --accent-color: #667eea; /* Soft Blue */
+            --text-color-light: #f4f4f4;
+            --text-color-dark: #333;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.15);
+            --shadow-deep: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #b67886ff 0%, var(--primary-color) 100%);
+            min-height: 100vh;
+            color: var(--text-color-light);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 2. Header and Navigation */
+        header {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px 40px;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--text-color-light);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            padding: 8px 20px;
+            background: linear-gradient(90deg, var(--accent-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-color-light);
+            text-decoration: none;
+            border-radius: 25px;
+            border: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            background: var(--text-color-light);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        /* 3. Main Content & Hero Section */
+        main {
+            width: 90%;
+            max-width: 1200px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .hero-section {
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            text-align: left;
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 500px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: var(--text-color-light);
+            opacity: 0.85;
+        }
+
+        .cta-button {
+             display: inline-block;
+             padding: 12px 30px;
+             background: var(--accent-color);
+             color: var(--text-color-light);
+             text-decoration: none;
+             border-radius: 5px;
+             font-weight: 700;
+             transition: background 0.3s ease, transform 0.3s ease;
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-1px);
+        }
+
+
+        .book-image-container {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .book-image {
+            max-width: 450px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: var(--shadow-deep);
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .book-image:hover {
+            transform: scale(1.03) rotate(1deg);
+        }
+
+        /* 4. Responsive Design */
+        @media (max-width: 850px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                max-width: 100%;
+            }
+            .hero-text h1 {
+                font-size: 3em;
+            }
+            .book-image {
+                max-width: 100%;
+                margin-top: 30px;
+            }
+            header {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">📚 BookStore</div>
+        <nav>
+            <ul>
+                <li><a href="#browse">Home</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="{% url 'login' %}">Login</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-text">
+                <h1>Dive Into a New Adventure of books.</h1>
+                <p>
+                    Explore our curated collection of bestsellers, classics, and hidden gems. 
+                    
+                </p>
+                {% comment %} <a href="{% url 'browse' %}" class="cta-button">Start Reading Now</a> {% endcomment %}
+            </div>
+            
+            <div class="book-image-container">
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Ym9va3N8ZW58MHx8MHx8fDA%3D&w=1000&q=80" alt="Stack of books" class="book-image">
+            </div>
+        </section>
+    </main>
+    
+</body>
+</html>

@@ -1,0 +1,159 @@
+<html>
+<head>
+    <title>User Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 1. Global Reset & Font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Updated gradient for richer, deeper colors */
+            background: linear-gradient(135deg, #4c66e9 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            
+            align-items: center;
+            flex-direction: column; /* Allows H1 to position correctly relative to body center */
+        }
+
+        /* 2. Title Styling */
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 2.8em;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5); /* Stronger shadow */
+        }
+
+        /* 3. Form Container - The Card */
+        form {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 12px;
+            /* Elevated, modern shadow */
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 420px;
+            transition: transform 0.3s ease;
+        }
+
+        form:hover {
+            transform: translateY(-5px); /* Subtle lift on hover */
+        }
+
+        /* Error Message Styling */
+        .error-message {
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #fcebeb;
+            border: 1px solid #f09595;
+            color: #d8000c;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        /* Input Grouping for Icons */
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: none; /* Hide standard label, use placeholder or icon */
+        }
+
+        /* Input Fields */
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 12px 12px 40px; /* Space for the icon */
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            background-color: #f9f9f9;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #4c66e9; /* Primary color focus */
+            background-color: white;
+            box-shadow: 0 0 8px rgba(76, 102, 233, 0.3);
+        }
+        
+        /* Input Icons */
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .input-group input:focus + i {
+            color: #4c66e9;
+        }
+
+        /* 4. Submit Button */
+        input[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            /* Gradient matching the background but reversed for pop */
+            background: linear-gradient(135deg, #764ba2 0%, #4c66e9 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(76, 102, 233, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <h1>User Login</h1>
+    <form method="POST">
+        {% csrf_token %}
+        
+        {% if error_message %}
+            <p class="error-message">{{ error_message }}</p>
+        {% endif %}
+
+        <div class="input-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required placeholder="Enter your username">
+            <i class="fas fa-user"></i>
+        </div>
+
+        <div class="input-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required placeholder="Enter your password">
+            <i class="fas fa-lock"></i>
+        </div>
+
+        <input type="submit" value="login">
+        
+    </form>
+</body>
+</html>

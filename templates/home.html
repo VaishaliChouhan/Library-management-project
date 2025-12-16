@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚Library Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Global Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1f2833; /* Dark Charcoal */
+            --secondary-dark: #070e17; /* Near Black */
+            --accent-gold: #c5a45b; /* Elegant Gold */
+            --text-light: #f4f4f4;
+            --shadow-subtle: 0 4px 10px rgba(0, 0, 0, 0.5);
+            --shadow-deep: 0 12px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* New Elegant Library Gradient (Deep Teal/Dark Blue) */
+            background: linear-gradient(135deg, #2c3e50 0%, var(--primary-dark) 100%);
+            min-height: 100vh;
+            color: var(--text-light);
+            padding: 0;
+            display: grid; /* Use Grid for clean layout */
+            grid-template-rows: auto 1fr;
+            place-items: center;
+        }
+
+        /* 2. Header and Navigation Bar (No Change) */
+        header {
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.3);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+
+        nav a {
+            padding: 10px 25px;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 5px;
+            border: 2px solid var(--accent-gold);
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+            box-shadow: var(--shadow-subtle);
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        nav a:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--shadow-deep);
+            border-color: var(--text-light);
+        }
+
+        /* 3. Main Content Area */
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Start from top */
+            width: 90%;
+            max-width: 1200px; /* Increased max width */
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            font-size: 4.5em;
+            text-shadow: 0 0 10px var(--accent-gold), 0 0 5px rgba(0,0,0,0.8);
+            letter-spacing: 2px;
+        }
+
+        /* 4. Hero Section (Original Image) */
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 60px; /* Space before new cards */
+        }
+
+        .book-image {
+            max-width: 380px;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: var(--shadow-deep);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 8px solid var(--accent-gold);
+            background-color: var(--accent-gold);
+        }
+        
+        .book-image:hover {
+            transform: scale(1.05) rotate(1deg);
+            filter: brightness(1.1);
+        }
+
+        /* 5. Featured Books Section (New Addition) */
+        .featured-books {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+
+        .book-card {
+            background: var(--primary-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            width: 100%;
+            max-width: 350px;
+            text-align: left;
+            box-shadow: var(--shadow-deep);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .book-card:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(197, 164, 91, 0.3); /* Gold glow on hover */
+        }
+
+        .card-cover {
+            width: 100px;
+            height: 150px;
+            background: #5b7f94; /* Placeholder cover color */
+            border-radius: 5px;
+            margin-right: 20px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-cover i {
+            font-size: 2.5em;
+            color: var(--accent-gold);
+        }
+
+        .card-content {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .book-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--accent-gold);
+            font-size: 1.6em;
+            margin-bottom: 5px;
+            border-bottom: 2px solid var(--accent-gold);
+            display: inline-block;
+            padding-bottom: 2px;
+        }
+
+        .book-card p {
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+        
+        .book-card .author {
+            font-style: italic;
+            color: #aaa;
+        }
+
+        /* 6. Responsive Design (Updated) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            .logo {
+                margin-bottom: 15px;
+            }
+            h1 {
+                font-size: 3em;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            .book-image {
+                max-width: 90%;
+            }
+            .featured-books {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .book-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🏛️ Language World Library</div>
+        <nav>
+            <ul>
+                <li><a href="{% url 'add' %}"><i class="fas fa-plus-circle"></i> Add Book</a></li>
+                <li><a href="{% url 'view' %}"><i class="fas fa-list-alt"></i> View Books</a></li>
+                <li><a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Welcome to BooksLibrary</h1>
+        
+        <div class="hero-content">
+            
+            <p style="color: var(--text-light); font-size: 1.1em; margin-bottom: 30px; max-width: 600px;">Explore our curated collection of books. Discover your next favorite book from our featured selection.</p>
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Ym9va3N8ZW58MHx8MHx8fDA%3D&w=1000&q=80" alt="Stack of books on a wooden table" class="book-image">
+        </div>
+
+       
+        </main>
+    
+</body>
+</html>

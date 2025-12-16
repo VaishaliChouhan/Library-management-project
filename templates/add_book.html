@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add Books</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+
+    /* 1. Global Reset & Font */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        /* Richer, deeper gradient */
+        background: linear-gradient(135deg, #4c66e9 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    /* 2. Page Title */
+    h1 {
+        position: absolute;
+        top: 40px;
+        color: white;
+        text-align: center;
+        font-size: 2.8em;
+        font-weight: 700;
+        text-shadow: 0 4px 8px rgba(0,0,0,0.4);
+        letter-spacing: 1px;
+    }
+
+    /* 3. Form Container - The Floating Card */
+    form {
+        background: rgba(255, 255, 255, 0.98); /* Near-white background */
+        margin-top: 100px;
+        padding: 35px 45px;
+        border-radius: 15px; /* Softer corners */
+        /* Enhanced box shadow for a floating card effect */
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        width: 100%;
+        max-width: 480px;
+        transition: transform 0.3s ease;
+    }
+
+    form:hover {
+        transform: translateY(-5px); /* Subtle lift on hover */
+    }
+
+    /* Input Grouping for Icon Placement */
+    .input-group {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+        font-weight: 600;
+        font-size: 0.95em;
+    }
+
+    /* Input Fields */
+    input[type="text"],
+    input[type="date"],
+    input[type="number"] {
+        width: 100%;
+        padding: 12px 12px 12px 40px; /* Space for the icon */
+        border: none;
+        border-bottom: 2px solid #e0e0e0;
+        background: #f9f9f9;
+        border-radius: 5px 5px 0 0;
+        font-size: 1em;
+        transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    input[type="number"]:focus {
+        outline: none;
+        border-bottom-color: #4c66e9;
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(76, 102, 233, 0.1);
+    }
+    
+    /* Icon Styling and Positioning */
+    .input-group i {
+        position: absolute;
+        left: 15px;
+        bottom: 12px; /* Positioned relative to the input field's bottom */
+        color: #999;
+        pointer-events: none;
+        transition: color 0.3s;
+    }
+
+    /* Change icon color when the input is focused */
+    .input-group input:focus + i {
+        color: #4c66e9;
+    }
+
+    /* 4. Submit Button */
+    input[type="submit"] {
+        width: 100%;
+        padding: 15px;
+        /* Bright, contrasting gradient */
+        background: linear-gradient(90deg, #ff7e5f 0%, #feb47b 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1em;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 20px;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 15px rgba(255, 126, 95, 0.4);
+        transition: all 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+        background: linear-gradient(90deg, #ff6b4d 0%, #f9a366 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 126, 95, 0.6);
+    }
+
+    /* 5. Navigation Buttons */
+    .nav-buttons {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .nav-buttons a {
+        display: inline-block;
+        margin: 5px 10px;
+        padding: 10px 18px;
+        background: #eef2f7; /* Light background */
+        color: #4c66e9;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: all 0.3s;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .nav-buttons a i {
+        margin-right: 5px; /* Space between icon and text */
+        color: #4c66e9;
+    }
+
+    .nav-buttons a:hover {
+        background: #4c66e9;
+        color: white;
+        box-shadow: 0 4px 10px rgba(76, 102, 233, 0.4);
+        transform: translateY(-1px);
+    }
+
+    .nav-buttons a:hover i {
+        color: white; /* Change icon color on hover */
+    }
+</style>
+</head>
+<body>
+    <h1>Add New Book</h1>
+    <form method="POST" >
+        {% csrf_token %}
+        
+        <div class="input-group">
+            <label for="title">Book Title:</label>
+            <input type="text" id="title" name="title" required placeholder="Enter Book Title">
+            <i class="fas fa-book"></i>
+        </div>
+
+        <div class="input-group">
+            <label for="author">Author:</label>
+            <input type="text" id="author" name="author" required placeholder="Enter Author Name">
+            <i class="fas fa-user-edit"></i>
+        </div>
+
+        <div class="input-group">
+            <label for="published_date">Published Date:</label>
+            <input type="date" id="published_date" name="published_date" required>
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+
+        <div class="input-group">
+            <label for="stock">Stock Quantity:</label>
+            <input type="number" id="stock" name="stock" required placeholder="Enter Stock Quantity">
+            <i class="fas fa-warehouse"></i>
+        </div>
+
+        <input type="submit" value="Add Book">
+        
+        <div class="nav-buttons">
+            <a href="{% url 'home' %}">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="{% url 'view' %}">
+                <i class="fas fa-list-alt"></i> View Books
+            </a>
+        </div>
+    </form>
+</body>
+</html>
